@@ -141,8 +141,10 @@ inline emscripten::EM_VAL webcpp_beast_fetch(emscripten::EM_VAL url, emscripten:
 namespace webcpp::beast::detail::browser_strings {
 /** Copies a bounded UTF-8 view directly into JavaScript without a temporary C++ string. */
 inline emscripten::val js_string(std::string_view text) {
+    // clang-format off
     return emscripten::val::take_ownership(reinterpret_cast<emscripten::EM_VAL>(
         EM_ASM_PTR({ return Emval.toHandle(UTF8ToString($0, $1)); }, text.data(), text.size())));
+    // clang-format on
 }
 
 /** Copies a JavaScript string into caller-allocated UTF-8 storage. */

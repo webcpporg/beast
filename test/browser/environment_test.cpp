@@ -38,7 +38,9 @@ void begin_heartbeat(const char* label) {
 }
 
 void finish_heartbeat(const char* label) {
+    // clang-format off
     EM_ASM({ clearInterval(globalThis.beastHeartbeatTimer); });
+    // clang-format on
     std::printf("heartbeat %s: finish\n", label);
     BOOST_TEST_GE(emscripten::val::global("beastHeartbeatCount").as<unsigned>(), 3U);
 }
