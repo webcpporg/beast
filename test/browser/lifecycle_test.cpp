@@ -249,7 +249,9 @@ void stale_generation(const std::string& port) {
     if (!BOOST_TEST(!ec)) {
         return;
     }
+    // clang-format off
     EM_ASM({ globalThis.beastLifecycleLate(new MessageEvent('message', {data : 'late'})); });
+    // clang-format on
     socket.write(webcpp::asio::buffer("new connection", 14), ec);
     BOOST_TEST(!ec);
     beast::flat_buffer buffer;

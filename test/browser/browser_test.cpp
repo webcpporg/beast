@@ -606,7 +606,9 @@ struct fixture {
         beast::http::async_read_header(transport, unused, response, [&](auto error, auto count) {
             headers =
                 !error && count != 0 && response.result_int() == 200 && response.body().empty();
+            // clang-format off
             EM_ASM({ fetch('http://127.0.0.1:' + globalThis.beastPeerPort + '/release'); });
+            // clang-format on
         });
         io.restart();
         io.run();  // lint-run: controlled browser peers with an outer driver deadline
@@ -892,7 +894,9 @@ struct fixture {
             });
             // clang-format on
             beast::http::write(transport, request, ec);
+            // clang-format off
             EM_ASM({ globalThis.fetch = globalThis.beastPolicyOriginalFetch; });
+            // clang-format on
             const auto headers = emscripten::val::global("beastPolicyHeaders");
 #ifdef WEBCPP_BEAST_UNSUPPORTED_ERROR
             if (test.forbidden) {
