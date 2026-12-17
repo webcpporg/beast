@@ -53,7 +53,7 @@ def compile_application(row, variant, args, dependency_objects):
     directory = args.output / variant
     directory.mkdir(parents=True, exist_ok=True)
     executable = directory / row["id"]
-    command = [args.cxx, "-std=c++20", "-O0", "-g0", "-pthread",
+    command = [args.cxx, "-std=c++23", "-O0", "-g0", "-pthread",
                "-DBOOST_ASIO_HAS_CO_AWAIT=1", "-DBOOST_ASIO_HAS_STD_COROUTINE=1"]
     includes = [args.boost_include, APPLICATIONS, APPLICATIONS / variant,
                 ROOT / "libs/config/include", ROOT / "libs/asio/include",
@@ -92,7 +92,7 @@ def build_context(args):
         target = directory / (source.name + ".o")
         command = [args.cxx, f"-I{args.boost_include}", "-c", str(source), "-o", str(target)]
         if source.suffix == ".cpp":
-            command[1:1] = ["-std=c++20", "-DBOOST_CONTEXT_SOURCE"]
+            command[1:1] = ["-std=c++23", "-DBOOST_CONTEXT_SOURCE"]
         if invoke(command, target.with_suffix(".log")):
             raise RuntimeError(f"Boost.Context source build failed: {source}")
         objects.append(target)

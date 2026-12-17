@@ -11,7 +11,7 @@
 :sectanchors:
 :attribute-missing: warn
 
-`webcpp::beast` is a {cpp}20 compatibility facade for Boost.Beast applications.
+`webcpp::beast` is a {cpp}23 compatibility facade for Boost.Beast applications.
 Its purpose is to make those applications usable in WebAssembly through
 Emscripten or WASIp2/P3, with explicit adaptations where the host has different
 network facilities. JSPI and Asyncify are Emscripten suspension variants;
