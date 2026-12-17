@@ -348,7 +348,7 @@ struct host_async_operation final : host_operation {
         auto const count = state.total;
         auto const alloc = ::webcpp::asio_backend::get_associated_allocator(handler);
         host_post(executor, alloc,
-                  [value = std::move(handler), error, count]() mutable { value(error, count); });
+                  [value = std::move(handler), error, count] mutable { value(error, count); });
         return true;
     }
 

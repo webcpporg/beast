@@ -913,9 +913,8 @@ struct fixture {
             beast::flat_buffer buffer;
             beast::http::response<beast::http::string_body> response;
             beast::http::read(transport, buffer, response, ec);
-            if (!check(ec) ||
-                (test.forbidden ? !response.body().empty()
-                                : response.body().find(test.value) == std::string::npos)) {
+            if (!check(ec) || (test.forbidden ? !response.body().empty()
+                                              : !response.body().contains(test.value))) {
                 return fail(__LINE__);
             }
         }

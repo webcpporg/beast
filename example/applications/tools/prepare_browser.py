@@ -148,7 +148,7 @@ int main() {{
         const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
         std::cout.rdbuf(original);
         std::cout << output.str();
-        if (result != 0 || output.str().find({expected}) == std::string::npos) return 1;
+        if (result != 0 || !output.str().contains({expected})) return 1;
     }}
     std::cout << "application {name}: passed\\n";
     return 0;

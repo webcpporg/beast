@@ -103,7 +103,7 @@ int main() {
         const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
         std::cout.rdbuf(original);
         std::cout << output.str();
-        if (result != 0 || output.str().find("pure awesomeness") == std::string::npos) {
+        if (result != 0 || !output.str().contains("pure awesomeness")) {
             return 1;
         }
     }

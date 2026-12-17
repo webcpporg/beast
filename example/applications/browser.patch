@@ -342,7 +342,7 @@
 +        const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
 +        std::cout.rdbuf(original);
 +        std::cout << output.str();
-+        if (result != 0 || output.str().find("fetch body") == std::string::npos)
++        if (result != 0 || !output.str().contains("fetch body"))
 +            return 1;
 +    }
 +    std::cout << "application http-client-async-ssl-system-executor: passed\n";
@@ -686,7 +686,7 @@
 +        const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
 +        std::cout.rdbuf(original);
 +        std::cout << output.str();
-+        if (result != 0 || output.str().find("fetch body") == std::string::npos)
++        if (result != 0 || !output.str().contains("fetch body"))
 +            return 1;
 +    }
 +    std::cout << "application http-client-async-ssl: passed\n";
@@ -951,7 +951,7 @@
 +        const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
 +        std::cout.rdbuf(original);
 +        std::cout << output.str();
-+        if (result != 0 || output.str().find("fetch body") == std::string::npos)
++        if (result != 0 || !output.str().contains("fetch body"))
 +            return 1;
 +    }
 +    std::cout << "application http-client-async: passed\n";
@@ -1218,7 +1218,7 @@
 +        const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
 +        std::cout.rdbuf(original);
 +        std::cout << output.str();
-+        if (result != 0 || output.str().find("fetch body") == std::string::npos)
++        if (result != 0 || !output.str().contains("fetch body"))
 +            return 1;
 +    }
 +    std::cout << "application http-client-awaitable-ssl: passed\n";
@@ -1438,7 +1438,7 @@
 +        const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
 +        std::cout.rdbuf(original);
 +        std::cout << output.str();
-+        if (result != 0 || output.str().find("fetch body") == std::string::npos)
++        if (result != 0 || !output.str().contains("fetch body"))
 +            return 1;
 +    }
 +    std::cout << "application http-client-awaitable: passed\n";
@@ -1709,7 +1709,7 @@
 +        const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
 +        std::cout.rdbuf(original);
 +        std::cout << output.str();
-+        if (result != 0 || output.str().find("pure awesomeness") == std::string::npos)
++        if (result != 0 || !output.str().contains("pure awesomeness"))
 +            return 1;
 +    }
 +    std::cout << "application json_client: passed\n";
@@ -2225,7 +2225,7 @@
 +        const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
 +        std::cout.rdbuf(original);
 +        std::cout << output.str();
-+        if (result != 0 || output.str().find("Success : 3") == std::string::npos)
++        if (result != 0 || !output.str().contains("Success : 3"))
 +            return 1;
 +    }
 +    std::cout << "application http-crawl: passed\n";
@@ -12598,7 +12598,7 @@
 +        const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
 +        std::cout.rdbuf(original);
 +        std::cout << output.str();
-+        if (result != 0 || output.str().find("200 OK") == std::string::npos)
++        if (result != 0 || !output.str().contains("200 OK"))
 +            return 1;
 +    }
 +    std::cout << "application http-client-methods: passed\n";
@@ -12765,7 +12765,7 @@
 +        const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
 +        std::cout.rdbuf(original);
 +        std::cout << output.str();
-+        if (result != 0 || output.str().find("fetch body") == std::string::npos)
++        if (result != 0 || !output.str().contains("fetch body"))
 +            return 1;
 +    }
 +    std::cout << "application http-client-sync-ssl: passed\n";
@@ -12906,7 +12906,7 @@
 +        const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
 +        std::cout.rdbuf(original);
 +        std::cout << output.str();
-+        if (result != 0 || output.str().find("fetch body") == std::string::npos)
++        if (result != 0 || !output.str().contains("fetch body"))
 +            return 1;
 +    }
 +    std::cout << "application http-client-sync: passed\n";
@@ -13281,7 +13281,7 @@
 +        const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
 +        std::cout.rdbuf(original);
 +        std::cout << output.str();
-+        if (result != 0 || output.str().find("Beast fixture echo") == std::string::npos)
++        if (result != 0 || !output.str().contains("Beast fixture echo"))
 +            return 1;
 +    }
 +    std::cout << "application websocket-client-async-ssl-system-executor: passed\n";
@@ -13653,7 +13653,7 @@
 +        const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
 +        std::cout.rdbuf(original);
 +        std::cout << output.str();
-+        if (result != 0 || output.str().find("Beast fixture echo") == std::string::npos)
++        if (result != 0 || !output.str().contains("Beast fixture echo"))
 +            return 1;
 +    }
 +    std::cout << "application websocket-client-async-ssl: passed\n";
@@ -13971,7 +13971,7 @@
 +        const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
 +        std::cout.rdbuf(original);
 +        std::cout << output.str();
-+        if (result != 0 || output.str().find("Beast fixture echo") == std::string::npos)
++        if (result != 0 || !output.str().contains("Beast fixture echo"))
 +            return 1;
 +    }
 +    std::cout << "application websocket-client-async: passed\n";
@@ -14183,7 +14183,7 @@
 +        const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
 +        std::cout.rdbuf(original);
 +        std::cout << output.str();
-+        if (result != 0 || output.str().find("Beast fixture echo") == std::string::npos)
++        if (result != 0 || !output.str().contains("Beast fixture echo"))
 +            return 1;
 +    }
 +    std::cout << "application websocket-client-awaitable: passed\n";
@@ -14363,7 +14363,7 @@
 +        const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
 +        std::cout.rdbuf(original);
 +        std::cout << output.str();
-+        if (result != 0 || output.str().find("Beast fixture echo") == std::string::npos)
++        if (result != 0 || !output.str().contains("Beast fixture echo"))
 +            return 1;
 +    }
 +    std::cout << "application websocket-client-sync-ssl: passed\n";
@@ -14517,7 +14517,7 @@
 +        const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
 +        std::cout.rdbuf(original);
 +        std::cout << output.str();
-+        if (result != 0 || output.str().find("Beast fixture echo") == std::string::npos)
++        if (result != 0 || !output.str().contains("Beast fixture echo"))
 +            return 1;
 +    }
 +    std::cout << "application websocket-client-sync: passed\n";

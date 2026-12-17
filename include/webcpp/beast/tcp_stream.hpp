@@ -24,7 +24,7 @@ using ::webcpp::beast_backend::get_lowest_layer;
 */
 using ::webcpp::beast_backend::tcp_stream;
 }  // namespace webcpp::beast
-#elif defined(WEBCPP_TARGET_EMSCRIPTEN)
+#elifdef WEBCPP_TARGET_EMSCRIPTEN
 #include <webcpp/beast/browser/tcp_stream.hpp>
 #else
 #error \

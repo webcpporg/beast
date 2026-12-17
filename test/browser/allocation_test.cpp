@@ -197,8 +197,7 @@ bool http_allocations(webcpp::asio::io_context& io,
         adapter.async_read_some(
             webcpp::asio::buffer(response),
             webcpp::asio::bind_allocator(operation_allocator, [&](auto error, auto size) {
-                received = !error && std::string_view(response.data(), size).find(payload) !=
-                                         std::string_view::npos;
+                received = !error && std::string_view(response.data(), size).contains(payload);
                 failed = failed || static_cast<bool>(error);
                 if (!received) {
                     std::printf("HTTP byte read: error=%d category=%s bytes=%zu\n", error.value(),

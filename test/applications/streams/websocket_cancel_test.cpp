@@ -26,7 +26,7 @@ int main() {
     int cancelled = 0;
     asio::co_spawn(
         context,
-        [&]() -> asio::awaitable<void> {
+        [&] -> asio::awaitable<void> {
             auto token = asio::as_tuple(asio::use_awaitable);
             auto [error] = co_await stream.async_accept(token);
             BOOST_TEST(!error);

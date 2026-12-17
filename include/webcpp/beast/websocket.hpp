@@ -128,7 +128,7 @@ public:
 };
 #endif  // WEBCPP_TARGET_NATIVE
 }  // namespace webcpp::beast::websocket
-#elif defined(WEBCPP_TARGET_EMSCRIPTEN)
+#elifdef WEBCPP_TARGET_EMSCRIPTEN
 #include <webcpp/beast/browser/websocket.hpp>
 #else
 #error "The Beast WebSocket socket backend currently requires native or WASIp3"

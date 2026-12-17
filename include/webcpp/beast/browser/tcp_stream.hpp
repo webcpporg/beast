@@ -284,7 +284,7 @@ public:
         if (host_.empty()) {
             return connect(entry.endpoint(), ec);
         }
-        if (host_.find(':') != std::string::npos && host_.front() != '[') {
+        if (host_.contains(':') && host_.front() != '[') {
             host_.insert(host_.begin(), '[');
             host_.push_back(']');
         }
