@@ -11,12 +11,25 @@
 #ifndef WEBCPP_BEAST_BACKEND_CORE_DETAIL_ASYNC_BASE_HPP
 #define WEBCPP_BEAST_BACKEND_CORE_DETAIL_ASYNC_BASE_HPP
 
+#include <webcpp/beast/detail/backend/core/detail/config.hpp>
 #include <webcpp/beast/detail/backend/core/detail/type_traits.hpp>
 
 #include <webcpp/asio/detail/backend/associated_immediate_executor.hpp>
+#include <webcpp/asio/detail/backend/cancellation_type.hpp>
 
 namespace webcpp { namespace beast_backend {
 namespace detail {
+
+struct allowed_cancellation_filter
+{
+    net::cancellation_type mask;
+
+    net::cancellation_type
+    operator()(net::cancellation_type type) const noexcept
+    {
+        return type & mask;
+    }
+};
 
 struct stable_base
 {

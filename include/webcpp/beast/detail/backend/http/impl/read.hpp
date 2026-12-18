@@ -200,11 +200,15 @@ public:
                 }
                 if(ec != http::error::need_more)
                     break;
+                if(self.cancelled() != net::cancellation_type::none)
+                {
+                    WEBCPP_BEAST_BACKEND_ASSIGN_EC(ec, net::error::operation_aborted);
+                    break;
+                }
 
             do_read:
                 WEBCPP_ASIO_BACKEND_CORO_YIELD
                 {
-                    cont_ = true;
                     // VFALCO This was read_size_or_throw
                     auto const size = read_size(b_, 65536);
                     if(size == 0)
@@ -222,6 +226,7 @@ public:
                         __FILE__, __LINE__,
                         "http::async_read_some"));
 
+                    cont_ = true;
                     s_.async_read_some(*mb, std::move(self));
                 }
                 b_.commit(bytes_transferred);
@@ -309,6 +314,11 @@ public:
             {
                 do
                 {
+                    if(self.cancelled() != net::cancellation_type::none)
+                    {
+                        WEBCPP_BEAST_BACKEND_ASSIGN_EC(ec, net::error::operation_aborted);
+                        break;
+                    }
                     WEBCPP_ASIO_BACKEND_CORO_YIELD
                     {
                         WEBCPP_ASIO_BACKEND_HANDLER_LOCATION((

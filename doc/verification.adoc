@@ -98,7 +98,7 @@ retains the upstream termination behavior described in <<beast-explanation>>.
 [#beast-reproduce]
 === Reproduce a suite
 
-Configure the project's pinned SDKs and native Boost 1.92 in a B2 user config.
+Configure the project's pinned SDKs and native Boost 1.93 in a B2 user config.
 Select Wasmtime 50.0.1 explicitly through `PATH`. Emscripten 6 requires Python
 3.10 or newer; set `EMSDK_PYTHON` when the system's default Python is older.
 The commands assume `.local/user-config.jam` and run from the superproject root.

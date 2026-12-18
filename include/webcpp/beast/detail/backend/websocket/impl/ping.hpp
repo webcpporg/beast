@@ -108,6 +108,8 @@ public:
                 goto upcall;
 
             // Send ping frame
+            if(impl.check_cancelled(ec, this->cancelled()))
+                goto upcall;
             WEBCPP_ASIO_BACKEND_CORO_YIELD
             {
                 WEBCPP_ASIO_BACKEND_HANDLER_LOCATION((

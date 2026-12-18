@@ -14,6 +14,7 @@ Changes to the unreleased Beast facade.
 === Unreleased
 
 // tag::unreleased[]
+* Updated the portable HTTP and WebSocket implementation to Boost.Beast 1.93.
 * Fixed browser HTTP and WebSocket transfers with shared Wasm memory.
 * Added current application coverage and shared Release parser measurements.
 * Added a WebSocket client layer that bounds the handshake response it reads.

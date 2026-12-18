@@ -79,7 +79,7 @@ void test_constructors() {
     static_assert(std::is_same_v<no_deflate_rebound, websocket::stream<tcp::socket, false>>);
     no_deflate_stream no_deflate(context);
 #ifdef WEBCPP_TARGET_NATIVE
-    // Boost 1.92's converting stream constructor does not accept this false-deflate
+    // Boost 1.93's converting stream constructor does not accept this false-deflate
     // specialization. Move the unopened socket explicitly, as a Boost consumer does.
     const no_deflate_rebound converted_no_deflate(std::move(no_deflate.next_layer()));
 #else

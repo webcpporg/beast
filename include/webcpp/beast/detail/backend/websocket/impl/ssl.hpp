@@ -71,6 +71,11 @@ struct ssl_shutdown_op
             WEBCPP_ASIO_BACKEND_CORO_YIELD
                 s_.async_shutdown(std::move(self));
             ec_ = ec;
+            if(self.cancelled() != net::cancellation_type::none)
+            {
+                WEBCPP_BEAST_BACKEND_ASSIGN_EC(ec_, net::error::operation_aborted);
+                return self.complete(ec_);
+            }
 
             using webcpp::beast_backend::websocket::async_teardown;
             WEBCPP_ASIO_BACKEND_CORO_YIELD

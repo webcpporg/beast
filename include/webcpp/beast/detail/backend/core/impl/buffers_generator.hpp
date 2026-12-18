@@ -19,7 +19,10 @@
 #include <webcpp/asio/detail/backend/coroutine.hpp>
 
 #include <webcpp/beast/detail/backend/core/buffer_traits.hpp>
+#include <webcpp/beast/detail/backend/core/error.hpp>
 #include <webcpp/beast/detail/backend/core/stream_traits.hpp>
+
+#include <webcpp/asio/detail/backend/error.hpp>
 
 #include <boost/throw_exception.hpp>
 #include <type_traits>
@@ -49,6 +52,11 @@ struct write_buffers_generator_op
         {
             while(! g_.is_done())
             {
+                if(self.cancelled() != net::cancellation_type::none)
+                {
+                    WEBCPP_BEAST_BACKEND_ASSIGN_EC(ec, net::error::operation_aborted);
+                    goto complete;
+                }
                 WEBCPP_ASIO_BACKEND_CORO_YIELD
                 {
                     auto cb = g_.prepare(ec);
