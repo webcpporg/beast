@@ -174,7 +174,7 @@ int main() {
         const auto result = application_main(static_cast<int>(arguments.size()), arguments.data());
         std::cout.rdbuf(original);
         std::cout << output.str();
-        if (result != 0 || output.str().find("Beast fixture echo") == std::string::npos) {
+        if (result != 0 || !output.str().contains("Beast fixture echo")) {
             return 1;
         }
     }

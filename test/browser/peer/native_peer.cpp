@@ -190,7 +190,7 @@ private:
     void accept() {
         acceptor_.async_accept([this](boost::system::error_code ec, tcp::socket socket) {
             if (!ec) {
-                std::thread([this, socket = std::move(socket)]() mutable {
+                std::thread([this, socket = std::move(socket)] mutable {
                     if (tls_) {
                         ssl::stream<tcp::socket> stream(std::move(socket), *tls_);
                         boost::system::error_code handshake;

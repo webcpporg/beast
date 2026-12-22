@@ -283,7 +283,7 @@ public:
      @return Success, or invalid_argument for an invalid server-name record.
      */
     [[nodiscard]] boost::system::result<void> set_server_name(std::string_view host) {
-        if (host.empty() || host.size() > 255 || host.find('\0') != std::string_view::npos) {
+        if (host.empty() || host.size() > 255 || host.contains('\0')) {
             return ::webcpp::asio_backend::error::invalid_argument;
         }
         server_name_ = host;

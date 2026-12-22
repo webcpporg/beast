@@ -37,7 +37,7 @@ using ::webcpp::beast_backend::ssl_stream;
 template <class NextLayer>
 [[nodiscard]] boost::system::result<void> set_server_name(ssl_stream<NextLayer>& stream,
                                                           std::string_view host) {
-    if (host.empty() || host.size() > 255 || host.find('\0') != std::string_view::npos) {
+    if (host.empty() || host.size() > 255 || host.contains('\0')) {
         return boost::system::errc::make_error_code(boost::system::errc::invalid_argument);
     }
     std::array<char, 256> name{};
@@ -49,7 +49,7 @@ template <class NextLayer>
     return {};
 }
 }  // namespace webcpp::beast
-#elif defined(WEBCPP_TARGET_EMSCRIPTEN)
+#elifdef WEBCPP_TARGET_EMSCRIPTEN
 #include <webcpp/beast/browser/ssl_stream.hpp>
 #else
 #error "Guest-owned Beast TLS requires native or WASI and an explicitly linked OpenSSL provider"
