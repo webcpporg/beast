@@ -183,6 +183,7 @@ webcpp.drive port-http-client-awaitable-ssl : ../../example/applications/port/ht
   : driver.py : http-client-awaitable-ssl : native ;
 webcpp.drive oracle-json_client : ../../example/applications/oracle/http/client/body/json_client.cpp
   : <library>/webcpp/beast//sockets <exception-handling>on
+    <library>/webcpp//boost_charconv
     <include>../../example/applications/oracle
     <include>../../example/applications <threading>multi
     <define>BOOST_ASIO_HAS_CO_AWAIT=1
@@ -190,6 +191,7 @@ webcpp.drive oracle-json_client : ../../example/applications/oracle/http/client/
   : driver.py : json_client : native ;
 webcpp.drive port-json_client : ../../example/applications/port/http/client/body/json_client.cpp
   : <library>/webcpp/beast//sockets <exception-handling>on
+    <library>/webcpp//boost_charconv
     <include>../../example/applications/port
     <include>../../example/applications <threading>multi
     <define>BOOST_ASIO_HAS_CO_AWAIT=1

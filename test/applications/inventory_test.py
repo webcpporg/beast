@@ -101,6 +101,19 @@ class InventoryTest(unittest.TestCase):
         rows = {row["id"]: row for row in inventory.load()["applications"]}
         self.assertEqual(rows["json_client"]["cmake_target"], "http-client-json")
 
+    def test_json_clients_link_charconv(self):
+        # Each program compiles Boost.JSON directly. Check the generated build
+        # requirements, including the browser's two exception modes.
+        root = Path(__file__).resolve().parent
+        clients = []
+        for jam in sorted(root.rglob("Jamfile")):
+            for target in jam.read_text().split(";"):
+                if "/json_client.cpp" in target:
+                    clients.append(target)
+                    with self.subTest(jam=jam, target=target.strip().splitlines()[0]):
+                        self.assertIn("<library>/webcpp//boost_charconv", target.split())
+        self.assertEqual(len(clients), 10)
+
     def test_awaitables_do_not_require_stackful_context(self):
         rows = {row["id"]: row for row in inventory.discover()}
         self.assertFalse(rows["http-client-awaitable"]["stackful"])

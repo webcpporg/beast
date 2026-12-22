@@ -100,6 +100,7 @@ webcpp.drive http-client-awaitable-ssl : ../../../example/applications/wasip3/ht
   : ../driver.py : http-client-awaitable-ssl : wasip2 wasip3 ;
 webcpp.drive json_client : ../../../example/applications/wasip3/http/client/body/json_client.cpp
   : <library>/webcpp/beast//sockets <exception-handling>on
+    <library>/webcpp//boost_charconv
     <webcpp-drive-timeout>90
     <include>../../../example/applications/wasip3
     <include>../../../example/applications <threading>single

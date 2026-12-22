@@ -297,6 +297,12 @@ def migrate_selected_backends(formatter):
     )
 
 
+def json_client_link(row):
+    # The upstream example compiles Boost.JSON through src.hpp. In Boost 1.93
+    # its serializer also needs the compiled Boost.Charconv for this target.
+    return "    <library>/webcpp//boost_charconv\n" if row["id"] == "json_client" else ""
+
+
 def prepare_jam(manifest):
     lines = [
         JAM_NOTICE,
@@ -320,6 +326,7 @@ def prepare_jam(manifest):
             lines.append(
                 f"webcpp.drive {target} : {sources}\n"
                 f"  : <library>{requirement}{context} <exception-handling>on\n"
+                f"{json_client_link(row)}"
                 f"    <include>../../example/applications/{variant}\n"
                 "    <include>../../example/applications <threading>multi\n"
                 "    <define>BOOST_ASIO_HAS_CO_AWAIT=1\n"
