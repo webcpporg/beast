@@ -14,6 +14,12 @@ Changes to the unreleased Beast facade.
 === Unreleased
 
 // tag::unreleased[]
+// end::unreleased[]
+
+[#beast-changelog-0-1-0]
+=== webcpp 0.1.0
+
+// tag::0.1.0[]
 * Updated portable HTTP and WebSocket support to Boost.Beast 1.93 with native and WASIp3
 sockets.
 * Added optional guest TLS server name configuration with hostname validation.
@@ -27,4 +33,4 @@ sockets.
 reads with small bounded buffers.
 * Updated the executable examples, API reference, target matrix, application coverage and
 release parser measurements.
-// end::unreleased[]
+// end::0.1.0[]
