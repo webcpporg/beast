@@ -21,7 +21,7 @@
    This is a simple integer that is incremented by one every
    time a set of code changes is merged to the develop branch.
 */
-#define WEBCPP_BEAST_BACKEND_VERSION 361
+#define WEBCPP_BEAST_BACKEND_VERSION 362
 
 // A string describing WEBCPP_BEAST_BACKEND_VERSION, that can be used in http headers.
 #define WEBCPP_BEAST_BACKEND_VERSION_STRING "Boost.Beast/" BOOST_STRINGIZE(WEBCPP_BEAST_BACKEND_VERSION)

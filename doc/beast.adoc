@@ -28,7 +28,7 @@ listener.
 [#beast-tutorial]
 == Tutorial: construct a response
 
-Use the library at `libs/beast` in the WebCPP superproject, with Boost 1.92 and B2
+Use the library at `libs/beast` in the WebCPP superproject, with Boost 1.93 and B2
 configured. This first example handles an in-memory request; it opens no connection.
 
 [source,cpp]
@@ -142,7 +142,7 @@ Use `webcpp/beast/` headers and `webcpp::beast` names, together with the
 corresponding `webcpp::asio` types. Native equivalents are actual Boost types.
 Wasm selects the versioned protocol implementation shipped in the library;
 the maintainer importer is not a consumer build step, and no replacement Boost
-include tree is needed. Boost 1.92 remains an explicit dependency for other
+include tree is needed. Boost 1.93 remains an explicit dependency for other
 Boost facilities used by these headers.
 
 Socket and browser programs compile Asio's target-specific runtime source and
@@ -261,7 +261,7 @@ use their upstream allocator template parameters.
 The shipped Wasm engine corrects an upstream `noexcept` on the internal variant
 used by HTTP chunk serialization. With exceptions enabled, failure to allocate a
 chunk header propagates `std::bad_alloc`; without exceptions, allocation failure
-is not recoverable. Native retains the actual Boost 1.92 implementation, which
+is not recoverable. Native retains the actual Boost 1.93 implementation, which
 terminates on that particular allocation failure. Error-code overloads do not
 turn allocation exceptions into protocol error codes. The browser regression
 injects the failure through the public HTTP serializer and verifies both the

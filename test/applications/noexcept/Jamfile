@@ -410,6 +410,7 @@ webcpp.drive cooperative-http-client-awaitable-ssl : ../../../example/applicatio
   : ../driver.py : http-client-awaitable-ssl : wasip3 ;
 webcpp.drive checked-json_client : ../../../example/applications/wasip3/http/client/body/json_client.cpp
   : <library>/webcpp/beast//sockets
+    <library>/webcpp//boost_charconv
     <exception-handling>on
     <include>../../../example/applications/wasip3
     <include>../../../example/applications <threading>single
@@ -418,6 +419,7 @@ webcpp.drive checked-json_client : ../../../example/applications/wasip3/http/cli
   : ../driver.py : json_client : native ;
 webcpp.drive threaded-json_client : ../../../example/applications/noexcept-native/http/client/body/json_client.cpp
   : <library>/webcpp/beast//sockets
+    <library>/webcpp//boost_charconv
     <exception-handling>off
     <include>../../../example/applications/noexcept-native
     <include>../../../example/applications <threading>multi
@@ -426,6 +428,7 @@ webcpp.drive threaded-json_client : ../../../example/applications/noexcept-nativ
   : ../driver.py : json_client : native ;
 webcpp.drive single-json_client : ../../../example/applications/noexcept-single/http/client/body/json_client.cpp
   : <library>/webcpp/beast//sockets
+    <library>/webcpp//boost_charconv
     <exception-handling>off
     <toolset>clang-wasip3:<webcpp-drive-timeout>90
     <include>../../../example/applications/noexcept-single
@@ -435,6 +438,7 @@ webcpp.drive single-json_client : ../../../example/applications/noexcept-single/
   : ../driver.py : json_client : native wasip2 wasip3 ;
 webcpp.drive cooperative-json_client : ../../../example/applications/noexcept-single/http/client/body/json_client.cpp
   : <library>/webcpp/beast//sockets
+    <library>/webcpp//boost_charconv
     <exception-handling>off
     <toolset>clang-wasip3:<webcpp-drive-timeout>90
     <include>../../../example/applications/noexcept-single

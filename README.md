@@ -1,7 +1,7 @@
 # webcpp::beast
 
 Beast-compatible HTTP and WebSocket interfaces for native and WebAssembly applications.
-The facade reuses Boost.Beast 1.92's data types and native/WASIp3 socket algorithms.
+The facade reuses Boost.Beast 1.93's data types and native/WASIp3 socket algorithms.
 Browser WebSocket/fetch and WASI host HTTP are separate adapters: the environment
 owns their transport and TLS policy. The guide distinguishes source-compatible
 programs from explicit application counterparts and records their verification.

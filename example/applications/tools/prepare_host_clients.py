@@ -152,6 +152,7 @@ WEBCPP_BEAST_WASI_HTTP_EXPORT(handle)
         lines.append(f"webcpp.drive {name} : "
                      f"../../../example/applications/host-clients/{name}.cpp\n"
                      "  : <library>/webcpp/beast//wasi-http <linkflags>-mexec-model=reactor\n"
+                     f"{prepare.json_client_link(row)}"
                      "    <include>../../../example/applications\n"
                      f"  : driver.py : {name} : wasip2 wasip3 ;\n")
     lines.append("webcpp.lane applications-host-clients :\n  " +

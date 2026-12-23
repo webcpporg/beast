@@ -45,7 +45,7 @@ def outputs(boost: Path) -> dict[str, str]:
     for name, expected in pin["headers"].items():
         data = (boost / "boost/beast" / name).read_bytes()
         if digest(data) != expected:
-            raise ValueError("upstream header differs from pinned Beast 1.92: " + name)
+            raise ValueError("upstream header differs from pinned Beast 1.93: " + name)
         text = data.decode()
         if name == "core/detail/config.hpp":
             old = ("namespace boost {\nnamespace asio\n{\n} // asio\nnamespace beast {\n"

@@ -209,6 +209,7 @@ def generate(formatter):
         lines.append(
             f"webcpp.variants {row['id']} : {sources}\n"
             "  : <library>/webcpp/beast//browser <exception-handling>on\n"
+            f"{prepare.json_client_link(row)}"
             "    <include>../../../example/applications/browser\n"
             "    <include>../../../example/applications\n"
             "    <define>BOOST_ASIO_HAS_CO_AWAIT=1\n"

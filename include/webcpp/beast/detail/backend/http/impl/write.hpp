@@ -174,17 +174,8 @@ class write_op
     Stream& s_;
     serializer<isRequest, Body, Fields>& sr_;
     std::size_t bytes_transferred_ = 0;
-    net::cancellation_state st_{this->
-        ::webcpp::beast_backend::async_base<Handler, ::webcpp::beast_backend::executor_type<Stream>>
-            ::get_cancellation_slot()};
 
 public:
-    using cancellation_slot_type = net::cancellation_slot;
-    cancellation_slot_type get_cancellation_slot() const noexcept
-    {
-        return st_.slot();
-    }
-
 
     template<class Handler_>
     write_op(
@@ -226,6 +217,11 @@ public:
             }
             for(;;)
             {
+                if(this->cancelled() != net::cancellation_type::none)
+                {
+                    WEBCPP_BEAST_BACKEND_ASSIGN_EC(ec, net::error::operation_aborted);
+                    goto upcall;
+                }
                 WEBCPP_ASIO_BACKEND_CORO_YIELD
                 {
                     WEBCPP_ASIO_BACKEND_HANDLER_LOCATION((
@@ -236,10 +232,6 @@ public:
                         s_, sr_, std::move(*this));
                 }
                 bytes_transferred_ += bytes_transferred;
-                if (!ec && st_.cancelled() != net::cancellation_type::none)
-                {
-                    WEBCPP_BEAST_BACKEND_ASSIGN_EC(ec, net::error::operation_aborted);
-                }
                 if(ec)
                     goto upcall;
                 if(Predicate{}(sr_))

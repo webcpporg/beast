@@ -40,6 +40,7 @@ webcpp.drive http-client-awaitable-ssl : ../../../example/applications/host-clie
   : driver.py : http-client-awaitable-ssl : wasip2 wasip3 ;
 webcpp.drive json_client : ../../../example/applications/host-clients/json_client.cpp
   : <library>/webcpp/beast//wasi-http <linkflags>-mexec-model=reactor
+    <library>/webcpp//boost_charconv
     <include>../../../example/applications
   : driver.py : json_client : wasip2 wasip3 ;
 webcpp.drive http-client-coro : ../../../example/applications/host-clients/http-client-coro.cpp

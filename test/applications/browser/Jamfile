@@ -67,6 +67,7 @@ webcpp.drive run-http-client-awaitable-ssl : .//http-client-awaitable-ssl
   : emscripten ;
 webcpp.variants json_client : ../../../example/applications/browser/http/client/body/json_client.cpp
   : <library>/webcpp/beast//browser <exception-handling>on
+    <library>/webcpp//boost_charconv
     <include>../../../example/applications/browser
     <include>../../../example/applications
     <define>BOOST_ASIO_HAS_CO_AWAIT=1

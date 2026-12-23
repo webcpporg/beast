@@ -144,6 +144,7 @@ def generate(formatter):
             lines.append(
                 f"webcpp.drive {name} : {sources}\n"
                 f"  : <library>/webcpp/beast//{library}{context}\n"
+                f"{prepare.json_client_link(row)}"
                 f"    <exception-handling>{exceptions}\n"
                 f"{compile_budget}"
                 f"    <include>../../../example/applications/{variant}\n"

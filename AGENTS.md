@@ -3,7 +3,7 @@
 Read the superproject's [AGENTS.md](../../AGENTS.md) and
 [CODING-GUIDELINES.md](../../CODING-GUIDELINES.md) first.
 
-- This is a compatibility wrapper, with Boost 1.92 as its reference. Its complete
+- This is a compatibility wrapper, with Boost 1.93 as its reference. Its complete
   proposal is in `proposals/libraries/beast/openspec/changes/genesis` in the organization.
 - Portable message headers must not include a socket reactor. `http.hpp` contains
   data, parsers and serializers; `http/read.hpp` and `http/write.hpp` are explicit

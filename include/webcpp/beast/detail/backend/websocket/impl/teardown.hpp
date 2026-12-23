@@ -86,6 +86,11 @@ public:
                 }
                 if(ec == net::error::would_block)
                 {
+                    if(this->cancelled() != net::cancellation_type::none)
+                    {
+                        WEBCPP_BEAST_BACKEND_ASSIGN_EC(ec, net::error::operation_aborted);
+                        goto upcall;
+                    }
                     WEBCPP_ASIO_BACKEND_CORO_YIELD
                     {
                         WEBCPP_ASIO_BACKEND_HANDLER_LOCATION((
@@ -97,6 +102,8 @@ public:
                             net::socket_base::wait_read,
                                 ::webcpp::beast_backend::detail::bind_continuation(std::move(*this)));
                     }
+                    if(ec)
+                        goto upcall;
                     continue;
                 }
                 if(ec)
